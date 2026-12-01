@@ -1,1035 +1,644 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume — Adithyan PR</title>
-    
-    <!-- SEO -->
-    <meta name="description" content="Resume of Adithyan PR - Flutter Developer specializing in responsive, user-friendly mobile applications.">
-    <meta name="keywords" content="flutter developer resume, mobile app developer, dart developer, firebase developer">
-    
-    <!-- Open Graph -->
+    <title>Resume — Adithyan PR | Junior Software Developer</title>
+
+    <meta name="description"
+        content="Resume of Adithyan PR - Junior Software Developer and MCA student building mobile and web applications with Flutter, Python, Django, React.js and Firebase.">
+    <meta name="keywords"
+        content="junior software developer resume, flutter developer, python django developer, firebase developer, mobile app developer, full stack developer fresher">
+
     <meta property="og:title" content="Resume - Adithyan PR">
-    <meta property="og:description" content="Resume of Adithyan PR - Flutter Developer specializing in responsive, user-friendly mobile applications.">
+    <meta property="og:description"
+        content="Junior Software Developer and MCA student building mobile and web applications with Flutter, Python, Django, React.js and Firebase.">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://adithyanpr.site/resume.html">
     <meta property="og:image" content="https://adithyanpr.site/assets/portfolio-image.png">
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@adithyanpr">
     <meta name="twitter:creator" content="@adithyanpr">
     <meta name="twitter:title" content="Resume - Adithyan PR">
-    <meta name="twitter:description" content="Flutter Developer specializing in responsive, user-friendly mobile applications.">
+    <meta name="twitter:description"
+        content="Junior Software Developer and MCA student building mobile and web applications with Flutter, Python, Django, React.js and Firebase.">
     <meta name="twitter:image" content="https://adithyanpr.site/assets/portfolio-image.png">
 
-    <!-- Preconnect to domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-    </noscript>
 
-    <!-- Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
+      "@context": "https:
       "@type": "ProfilePage",
       "mainEntity": {
         "@type": "Person",
         "name": "Adithyan PR",
-        "jobTitle": "Flutter Developer",
-        "url": "https://adithyanpr.site/resume.html",
-        "image": "https://adithyanpr.site/assets/portfolio-image.png",
+        "jobTitle": "Junior Software Developer",
+        "url": "https:
+        "image": "https:
         "sameAs": [
-          "https://github.com/Aathi-pr",
-          "https://www.linkedin.com/in/adithyan-p-r-84328a238/"
+          "https:
+          "https:
         ]
       }
     }
     </script>
-    
+
     <style>
-        /* ==========================================
-           DESIGN SYSTEM
-        ========================================== */
         :root {
-            --black: #0d0d0d;
-            --white: #fefefe;
-            --stone: #8a8a8a;
-            --paper: #f5f5f5;
-            --sand: #e8e4df;
-            --earth: #c9a47e;
-            --font-latin: 'Inter', sans-serif;
-            --space-sm: 1rem;
-            --space-md: 2rem;
-            --space-lg: 4rem;
+            --blue: #2f5496;
+            --ink: #000;
+            --muted: #5a5a5a;
+            --rule: #000;
+            --desk: #eceef2;
+            --paper: #fff;
+            --base: 14px;
+            --font: 'Book Antiqua', 'Palatino Linotype', Palatino, 'URW Palladio L', 'P052',
+                'TeX Gyre Pagella', 'Palladio', Georgia, serif;
         }
-        
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            background: var(--paper);
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            font-family: var(--font-latin);
-            background: var(--white);
-            color: var(--black);
-            line-height: 1.6;
+            margin: 0;
+            font-family: var(--font);
+            font-size: var(--base);
+            line-height: 1.42;
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
         }
-        
-        /* ==========================================
-           NAVIGATION
-        ========================================== */
-        .resume-nav {
+
+        a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        a:hover {
+            text-decoration-thickness: 2px;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .topbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            padding: 1.5rem 5vw;
+            z-index: 10;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(254, 254, 254, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(13, 13, 13, 0.05);
-            z-index: 100;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid #d8dbe2;
+            font-size: 0.95em;
         }
-        
-        .nav-back {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+
+        .topbar a {
             text-decoration: none;
-            color: var(--black);
-            font-size: 0.875rem;
-            transition: opacity 0.3s;
         }
-        
-        .nav-back:hover {
-            opacity: 0.6;
-        }
-        
-        .nav-actions {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .btn-action {
-            padding: 0.75rem 1.5rem;
-            border: 1px solid var(--sand);
-            background: transparent;
-            color: var(--black);
-            text-decoration: none;
-            font-family: var(--font-latin);
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .btn-action:hover {
-            border-color: var(--black);
-            background: var(--black);
-            color: var(--white);
-        }
-        
-        .btn-primary {
-            background: var(--black);
-            color: var(--white);
-            border-color: var(--black);
-        }
-        
-        .btn-primary:hover {
-            background: var(--earth);
-            border-color: var(--earth);
-        }
-        
-        /* ==========================================
-           RESUME CONTAINER
-        ========================================== */
-        .resume-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 6rem 5vw 4rem;
-        }
-        
-        /* ==========================================
-           HEADER
-        ========================================== */
-        .resume-header {
-            text-align: center;
-            padding: var(--space-lg) 0;
-            border-bottom: 1px solid var(--sand);
-            margin-bottom: var(--space-lg);
-        }
-        
-        .resume-name {
-            font-size: 3rem;
-            font-weight: 300;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-        
-        .resume-title {
-            font-size: 1.25rem;
-            color: var(--stone);
-            font-weight: 300;
-            margin-bottom: var(--space-md);
-        }
-        
-        .resume-contact {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.875rem;
-            color: var(--stone);
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: var(--stone);
-            transition: color 0.3s;
-        }
-        
-        .contact-item:hover {
-            color: var(--black);
-        }
-        
-        /* ==========================================
-           SECTIONS
-        ========================================== */
-        .resume-section {
-            margin-bottom: var(--space-lg);
-        }
-        
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: var(--space-md);
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--sand);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.875rem;
-        }
-        
-        /* Summary */
-        .resume-summary {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--stone);
-        }
-        
-        /* Experience */
-        .experience-item,
-        .education-item {
-            margin-bottom: var(--space-md);
-            padding-bottom: var(--space-md);
-            border-bottom: 1px solid rgba(13, 13, 13, 0.05);
-        }
-        
-        .experience-item:last-child,
-        .education-item:last-child {
-            border-bottom: none;
-        }
-        
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.75rem;
-        }
-        
-        .item-title {
-            font-size: 1.25rem;
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-        
-        .item-company,
-        .item-school {
-            font-size: 1rem;
-            color: var(--stone);
-        }
-        
-        .item-date {
-            font-size: 0.875rem;
-            color: var(--stone);
-            white-space: nowrap;
-        }
-        
-        .item-description {
-            margin-bottom: 0.75rem;
-            color: var(--stone);
-        }
-        
-        .item-achievements {
-            list-style: none;
-            padding-left: 0;
-        }
-        
-        .item-achievements li {
-            padding-left: 1.5rem;
-            position: relative;
-            margin-bottom: 0.5rem;
-            color: var(--stone);
-        }
-        
-        .item-achievements li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--earth);
-        }
-        
-        /* Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--space-md);
-        }
-        
-        .skill-category {
-            padding: var(--space-md);
-            border: 1px solid var(--sand);
-            transition: all 0.3s;
-        }
-        
-        .skill-category:hover {
-            border-color: var(--earth);
-            transform: translateY(-5px);
-        }
-        
-        .skill-category-title {
-            font-size: 1rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
-            color: var(--black);
-        }
-        
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        
-        .skill-tag {
-            padding: 0.4rem 0.8rem;
-            background: var(--paper);
-            font-size: 0.75rem;
-            color: var(--stone);
-            border: 1px solid transparent;
-            transition: all 0.3s;
-        }
-        
-        .skill-tag:hover {
-            border-color: var(--earth);
-            color: var(--black);
-        }
-        
-        /* Projects */
-        .project-item {
-            margin-bottom: var(--space-md);
-            padding: var(--space-md);
-            border: 1px solid var(--sand);
-            transition: all 0.3s;
-        }
-        
-        .project-item:hover {
-            border-color: var(--earth);
-        }
-        
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.5rem;
-        }
-        
-        .project-title {
-            font-size: 1.125rem;
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-        
-        .project-meta {
-            font-size: 0.75rem;
-            color: var(--stone);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        
-        .project-tech {
-            font-size: 0.875rem;
-            color: var(--stone);
-            margin-bottom: 0.75rem;
-        }
-        
-        .project-description {
-            color: var(--stone);
-            margin-bottom: 0.75rem;
-        }
-        
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-        
-        .project-link {
-            font-size: 0.875rem;
-            color: var(--earth);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-        
-        .project-link:hover {
+
+        .topbar .back:hover {
             text-decoration: underline;
         }
-        
-        /* ==========================================
-           CERTIFICATIONS - MODERN MINIMAL
-        ========================================== */
-        
-        .cert-list-modern {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+
+        .btn-download {
+            padding: 5px 14px;
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            border-radius: 2px;
         }
-        
-        .cert-card-modern {
+
+        .btn-download:hover {
+            background: var(--ink);
+            color: #fff;
+            text-decoration: none !important;
+        }
+
+        .page {
+            max-width: 794px;
+            margin: 64px auto 40px;
+            padding: 44px 52px 48px;
+            background: var(--paper);
+        }
+
+        .name {
+            margin: 0 0 0.25em;
+            font-size: 1.56em;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--blue);
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 1.5em;
+            margin: 0 0 0.55em;
+            font-style: normal;
+        }
+
+        .contact div:last-child {
+            text-align: right;
+        }
+
+        .contact p {
+            margin: 0;
+        }
+
+        .contact a {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        .sec {
+            margin-top: 0.8em;
+        }
+
+        .sec>h2 {
+            margin: 0 0 0.4em;
+            padding-bottom: 1px;
+            font-size: 1.33em;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--blue);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .summary {
+            margin: 0;
+            text-align: justify;
+        }
+
+        .skills {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .skills li {
+            position: relative;
+            display: grid;
+            grid-template-columns: 11.6em 1fr;
+            padding-left: 1.5em;
+            margin: 0.04em 0;
+        }
+
+        .skills li::before {
+            content: "•";
+            position: absolute;
+            left: 0.35em;
+        }
+
+        .row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem;
-            border: 1px solid var(--sand);
-            transition: all 0.3s ease;
-            background: var(--white);
+            align-items: baseline;
+            gap: 1em;
         }
-        
-        .cert-card-modern:hover {
-            border-color: var(--black);
-            transform: translateX(8px);
+
+        .row .end {
+            white-space: nowrap;
+            text-align: right;
         }
-        
-        .cert-header-modern {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            flex: 1;
-        }
-        
-        .cert-icon-modern {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--sand);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: var(--stone);
-            transition: all 0.3s;
-        }
-        
-        .cert-card-modern:hover .cert-icon-modern {
-            border-color: var(--earth);
-            color: var(--earth);
-        }
-        
-        .cert-meta-modern {
-            flex: 1;
-        }
-        
-        .cert-name-modern {
-            font-size: 1rem;
-            font-weight: 500;
-            line-height: 1.4;
-            margin-bottom: 0.5rem;
-            color: var(--black);
-        }
-        
-        .cert-issuer-modern {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--stone);
-        }
-        
-        .cert-org {
+
+        .role {
+            margin: 0.5em 0 0;
+            font-size: 1em;
             font-weight: 400;
         }
-        
-        .cert-separator {
-            color: var(--sand);
+
+        .role strong {
+            font-weight: 700;
         }
-        
-        .cert-year {
-            font-weight: 300;
+
+        .role .sep {
+            padding: 0 0.15em;
         }
-        
-        .cert-actions-modern {
-            flex-shrink: 0;
+
+        .sec>.role:first-of-type {
+            margin-top: 0;
         }
-        
+
+        .proj {
+            padding-left: 0.9em;
+            margin-top: 0.15em;
+        }
+
+        .proj-title {
+            margin: 0;
+            font-size: 1em;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .group {
+            margin: 0.5em 0 0;
+        }
+
+        .bullets {
+            list-style: none;
+            margin: 0.1em 0 0.25em;
+            padding: 0;
+        }
+
+        .bullets li {
+            position: relative;
+            padding-left: 1.05em;
+            margin: 0.14em 0;
+            text-align: justify;
+        }
+
+        .bullets li::before {
+            content: "•";
+            position: absolute;
+            left: 0.1em;
+        }
+
+        .row.edu {
+            margin: 0.1em 0;
+        }
+
+        .certs {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .certs li {
+            position: relative;
+            padding-left: 1.05em;
+            margin: 0.14em 0;
+        }
+
+        .certs li::before {
+            content: "•";
+            position: absolute;
+            left: 0.1em;
+        }
+
         .cert-link {
-            font-size: 0.875rem;
-            color: var(--stone);
-            text-decoration: none;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border: 1px solid transparent;
+            margin-left: 0.5em;
+            font-size: 0.9em;
+            white-space: nowrap;
         }
-        
-        .cert-link:hover {
-            color: var(--black);
-            border-color: var(--sand);
-        }
-        
-        /* ==========================================
-           PRINT STYLES
-        ========================================== */
-        @media print {
-            body {
-                background: white;
+
+        @media (max-width: 640px) {
+            :root {
+                --base: 14.5px;
             }
-            
-            .resume-nav,
-            .nav-actions,
-            .cert-actions-modern {
-                display: none !important;
+
+            .topbar {
+                padding: 9px 14px;
             }
-            
-            .resume-container {
-                max-width: 100%;
-                padding: 0;
-                margin: 0;
+
+            .page {
+                margin: 52px 0 0;
+                padding: 24px 18px 32px;
+                box-shadow: none;
             }
-            
-            .resume-section {
-                page-break-inside: avoid;
+
+            .contact {
+                grid-template-columns: 1fr;
+                row-gap: 0;
             }
-            
-            .experience-item,
-            .education-item,
-            .project-item,
-            .cert-card-modern {
-                page-break-inside: avoid;
+
+            .contact div:last-child {
+                text-align: left;
             }
-            
-            a {
-                color: var(--black);
-                text-decoration: none;
-            }
-            
-            .skill-category:hover,
-            .project-item:hover,
-            .cert-card-modern:hover {
-                transform: none;
-            }
-        }
-        
-        /* ==========================================
-           RESPONSIVE
-        ========================================== */
-        @media (max-width: 768px) {
-            .resume-nav {
-                padding: 1rem 5vw;
-            }
-            
-            .resume-name {
-                font-size: 2rem;
-            }
-            
-            .resume-title {
-                font-size: 1rem;
-            }
-            
-            .resume-contact {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-            
-            .item-header,
-            .project-header {
-                flex-direction: column;
-            }
-            
-            .item-date {
-                margin-top: 0.25rem;
-            }
-            
-            .skills-grid {
+
+            .skills li {
                 grid-template-columns: 1fr;
             }
-            
-            .nav-actions {
-                flex-direction: column;
-                gap: 0.5rem;
+
+            .skills li span:first-child {
+                font-weight: 700;
             }
-            
-            .btn-action {
-                font-size: 0.75rem;
-                padding: 0.5rem 1rem;
+
+            .row {
+                flex-wrap: wrap;
+                row-gap: 0;
             }
-            
-            /* Certifications Mobile */
-            .cert-card-modern {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-                padding: 1.25rem;
+
+            .row .end {
+                white-space: normal;
+                text-align: left;
             }
-            
-            .cert-card-modern:hover {
-                transform: translateX(0);
-                transform: translateY(-3px);
+
+            .summary,
+            .bullets li {
+                text-align: left;
             }
-            
-            .cert-header-modern {
-                width: 100%;
-            }
-            
-            .cert-actions-modern {
-                width: 100%;
-            }
-            
-            .cert-link {
-                width: 100%;
-                justify-content: center;
-                border: 1px solid var(--sand);
+
+            .proj {
+                padding-left: 0;
             }
         }
-        
-        /* ==========================================
-           ANIMATIONS
-        ========================================== */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+
+        @page {
+            size: A4;
+            margin: 0.5in;
+        }
+
+        @media print {
+
+            html,
+            body {
+                background: #fff;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            body {
+                font-size: 9pt;
+                line-height: 1.28;
+            }
+
+            .sec {
+                margin-top: 0.6em;
+            }
+
+            .sec>h2 {
+                margin-bottom: 0.3em;
+            }
+
+            .bullets {
+                margin: 0.05em 0 0.15em;
+            }
+
+            .bullets li,
+            .certs li {
+                margin: 0.07em 0;
+            }
+
+            .role {
+                margin-top: 0.35em;
+            }
+
+            .group {
+                margin-top: 0.35em;
+            }
+
+            .contact {
+                margin-bottom: 0.3em;
+            }
+
+            .topbar,
+            .no-print {
+                display: none !important;
+            }
+
+            .page {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .skills li {
+                grid-template-columns: 11.6em 1fr;
+            }
+
+            .row {
+                flex-wrap: nowrap;
+            }
+
+            .row .end {
+                white-space: nowrap;
+                text-align: right;
+            }
+
+            .summary,
+            .bullets li {
+                text-align: justify;
+            }
+
+            .sec,
+            .proj,
+            .group,
+            .row {
+                break-inside: avoid;
+            }
+
+            .sec>h2 {
+                break-after: avoid;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
         }
-        
-        .resume-header,
-        .resume-section {
-            animation: fadeIn 0.6s ease-out;
-        }
-        
-        .resume-section:nth-child(2) { animation-delay: 0.1s; }
-        .resume-section:nth-child(3) { animation-delay: 0.2s; }
-        .resume-section:nth-child(4) { animation-delay: 0.3s; }
-        .resume-section:nth-child(5) { animation-delay: 0.4s; }
-        .resume-section:nth-child(6) { animation-delay: 0.5s; }
-        .resume-section:nth-child(7) { animation-delay: 0.6s; }
     </style>
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <nav class="resume-nav">
-        <a href="index.html" class="nav-back">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="19" y1="12" x2="5" y2="12"/>
-                <polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Back to Portfolio
-        </a>
-        
-        <div class="nav-actions">
-            <a href="assets/adithyan-pr-resume.pdf" class="btn-action btn-primary" download>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                Download PDF
-            </a>
-        </div>
+    <nav class="topbar" aria-label="Resume navigation">
+        <a href="index.html" class="back">&larr; Back to Portfolio</a>
+        <a href="assets/adithyan-pr-resume.pdf" class="btn-download" download>Download PDF</a>
     </nav>
 
-    <!-- Resume Content -->
-    <div class="resume-container">
-        
-        <!-- Header -->
-        <header class="resume-header">
-            <h1 class="resume-name">ADITHYAN PR</h1>
-            <p class="resume-title">Flutter Developer | Full-stack Developer</p>
-            
-            <div class="resume-contact">
-                <a href="mailto:adithyanpr0001@gmail.com" class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                    adithyanpr0001@gmail.com
-                </a>
-                <a href="tel:+919037057940" class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                    9037057940
-                </a>
-                <span class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    Adoor, Kerala
-                </span>
-                <a href="https://adithyan-pr.web.app" class="contact-item" target="_blank" rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="2" y1="12" x2="22" y2="12"/>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                    </svg>
-                    adithyan-pr.web.app
-                </a>
-                <a href="https://linkedin.com/in/adithyan-p-r-84328a238" class="contact-item" target="_blank" rel="noopener noreferrer">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                        <rect x="2" y="9" width="4" height="12"/>
-                        <circle cx="4" cy="4" r="2"/>
-                    </svg>
-                    LinkedIn Profile
-                </a>
-            </div>
+    <main class="page">
+
+        <header>
+            <h1 class="name">ADITHYAN PR</h1>
+            <address class="contact">
+                <div>
+                    <p>LinkedIn: <a href="https://linkedin.com/in/adithyanpr" target="_blank"
+                            rel="noopener noreferrer">linkedin.com/in/adithyanpr</a></p>
+                    <p>Portfolio: <a href="https://adithyanpr.site/" target="_blank"
+                            rel="noopener noreferrer">adithyanpr.site</a></p>
+                </div>
+                <div>
+                    <p>Email: <a href="mailto:adithyanpr0001@gmail.com">adithyanpr0001@gmail.com</a></p>
+                    <p>Mobile: <a href="tel:+919037057940">+91 90370 57940</a></p>
+                </div>
+            </address>
         </header>
 
-        <!-- Career Objective -->
-        <section class="resume-section">
-            <h2 class="section-title">Career Objective</h2>
-            <p class="resume-summary">
-                Detail-oriented Flutter developer passionate about building responsive, user-friendly mobile applications. Seeking opportunities to apply my skills in Dart, Flutter, and Firebase to create innovative solutions, with a commitment to continuous learning and growth in mobile development.
+        <section class="sec" aria-labelledby="h-summary">
+            <h2 id="h-summary">PROFESSIONAL SUMMARY</h2>
+            <p class="summary">
+                Junior Software Developer and MCA student who has created <strong>6 mobile and web applications</strong>
+                using Python, Django, Flutter, JavaScript, React.js, and Firebase. Completed a <strong>4-month Flutter
+                    internship</strong> and delivered <strong>2 freelance client websites</strong>, with experience in
+                REST API integration, SQL database design, and real-time features. Holds <strong>4
+                    certifications</strong> (Google Cloud, Postman).
             </p>
         </section>
 
-        <!-- Technical Skills -->
-        <section class="resume-section">
-            <h2 class="section-title">Technical Skills</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Programming Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Dart</span>
-                        <span class="skill-tag">Flutter</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Tools & Development</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">Django</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Databases</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Firestore</span>
-                        <span class="skill-tag">MySQL</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Web Technologies</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                </div>
-            </div>
+        <section class="sec" aria-labelledby="h-skills">
+            <h2 id="h-skills">SKILLS</h2>
+            <ul class="skills">
+                <li><span>Languages:</span><span>Python, Dart, JavaScript</span></li>
+                <li><span>Frameworks:</span><span>Django, Flutter, React.js, Node.js</span></li>
+                <li><span>Web Technologies:</span><span>HTML, CSS, REST APIs, Responsive Design</span></li>
+                <li><span>Tools/Platforms:</span><span>Git, GitHub, Firebase, Supabase, Postman, Vim</span></li>
+                <li><span>Databases:</span><span>MySQL (SQL), Firebase Firestore (NoSQL)</span></li>
+                <li><span>Concepts:</span><span>Data Modeling, Real-Time Data Sync, Geolocation APIs, Debugging</span>
+                </li>
+            </ul>
         </section>
 
-        <!-- Professional Experience -->
-        <section class="resume-section">
-            <h2 class="section-title">Professional Experience</h2>
-            
-            <div class="experience-item">
-                <div class="item-header">
-                    <div>
-                        <h3 class="item-title">Flutter Developer Intern</h3>
-                        <p class="item-company">Inmakes Infotech, Kochi, Kerala</p>
-                    </div>
-                    <span class="item-date">March 2025 — June 2025</span>
+        <section class="sec" aria-labelledby="h-exp">
+            <h2 id="h-exp">PROFESSIONAL EXPERIENCE</h2>
+
+            <div class="row role">
+                <h3 class="role" style="margin:0"><strong>Freelance Software Developer</strong> <span
+                        class="sep">|</span> <strong>Self-Employed, Remote</strong></h3>
+                <span class="end">Nov 2025 – Present</span>
+            </div>
+
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">Sera Event - Event/Wedding Website (HTML, CSS, JS, Firebase)</h4>
+                    <a class="end" href="https://seraevent.com" target="_blank"
+                        rel="noopener noreferrer">seraevent.com</a>
                 </div>
-                <ul class="item-achievements">
-                    <li>Working on mobile application development using Flutter framework, Dart and Firebase and REST API's</li>
-                    <li>Implementing responsive UI designs and Firebase integrations</li>
-                    <li>Collaborating with team on feature development and bug fixing</li>
+                <ul class="bullets">
+                    <li>Delivered a responsive event and wedding website for a client using HTML, CSS, JavaScript, and
+                        Firebase.</li>
+                    <li>Optimized assets and responsive layouts to improve loading speed and ensure a consistent
+                        experience across devices.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">Indian Thozhilaly INTUC - Online Digital Magazine (HTML, CSS, JS, Python,
+                        Django)</h4>
+                    <a class="end" href="https://indianthozhilaly.com" target="_blank"
+                        rel="noopener noreferrer">indianthozhilaly.com</a>
+                </div>
+                <ul class="bullets">
+                    <li>Developed a digital magazine platform to publish articles, with responsive frontend interfaces
+                        and a Django backend.</li>
+                </ul>
+            </div>
+
+            <div class="row role">
+                <h3 class="role" style="margin:0"><strong>Flutter Developer Intern</strong> <span class="sep">|</span>
+                    Inmakes Infotech, Kochi, Kerala</h3>
+                <span class="end">March 2025 – June 2025</span>
+            </div>
+            <ul class="bullets">
+                <li>Shipped mobile application features using Flutter and Dart, integrating Firebase services and REST
+                    APIs.</li>
+                <li>Implemented responsive UIs and Firebase integrations; collaborated with the development team to
+                    debug issues and fix bugs.</li>
+            </ul>
+        </section>
+
+        <section class="sec" aria-labelledby="h-proj">
+            <h2 id="h-proj">PROJECTS</h2>
+
+            <p class="group" style="margin-top:0">ACADEMIC PROJECTS (MCA)</p>
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">OpenTrail - Real-Time Convoy Coordination App (Flutter, Dart, Firebase,
+                        External APIs)</h4>
+                    <span class="end"><a href="https://adithyanpr.site/work/open-trail/index.html" target="_blank"
+                            rel="noopener noreferrer">Demo</a> | <a href="https://github.com/Aathi-pr/OpenTrail-app"
+                            target="_blank" rel="noopener noreferrer">GitHub</a></span>
+                </div>
+                <ul class="bullets">
+                    <li>Developed a real-time group coordination app using Flutter, Dart, and Firebase that lets
+                        participants in a shared session exchange live location data.</li>
+                    <li>Added live location tracking, route visualization and navigation features.</li>
+                    <li>Integrated 2 external APIs (OpenRouteService and Mapbox) for route generation, map tiling and
+                        geocoding.</li>
+                </ul>
+            </div>
+
+            <p class="group">ACADEMIC PROJECTS (BCA)</p>
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">TukTukGO - Auto Booking Platform (Python, Django, HTML, CSS, JS, MySQL)</h4>
+                    <span class="end"><a href="https://tuktukgo.pythonanywhere.com" target="_blank"
+                            rel="noopener noreferrer">Live Site</a> | <a href="https://github.com/Aathi-pr/tuktukgo"
+                            target="_blank" rel="noopener noreferrer">Source Code</a></span>
+                </div>
+                <ul class="bullets">
+                    <li>Created a full-stack auto-booking platform using Python, Django, HTML, CSS, JavaScript, and
+                        MySQL.</li>
+                    <li>Modeled the MySQL relational database schema and developed responsive frontend interfaces.</li>
+                </ul>
+            </div>
+
+            <p class="group">PERSONAL PROJECTS</p>
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">Portfolio Website (HTML, CSS, JS, GSAP)</h4>
+                    <a class="end" href="https://adithyanpr.site" target="_blank"
+                        rel="noopener noreferrer">adithyanpr.site</a>
+                </div>
+                <ul class="bullets">
+                    <li>Launched a personal portfolio website showcasing 6 projects and technical work.</li>
+                    <li>Implemented responsive layouts, a Formspree contact form and an interactive UI using GSAP.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <div class="row">
+                    <h4 class="proj-title">UniBridge (React.js, Node.js, Supabase, Firebase)</h4>
+                    <a class="end" href="https://unibridge.site" target="_blank"
+                        rel="noopener noreferrer">unibridge.site</a>
+                </div>
+                <ul class="bullets">
+                    <li>Deployed a community-driven platform where students can share, discover, and access academic
+                        notes across universities; integrated backend services for data management.</li>
                 </ul>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section class="resume-section">
-            <h2 class="section-title">Projects</h2>
-            
-            <div class="project-item">
-                <div class="project-header">
-                    <div>
-                        <h3 class="project-title">Juber - Ride Booking Application</h3>
-                        <p class="project-meta">Inmakes Infotech</p>
-                    </div>
-                </div>
-                <p class="project-tech">Flutter, Dart, Firebase</p>
-                <p class="project-description">
-                    Developed a full-featured ride-booking app using Flutter and Firebase. Implemented user authentication, real-time location tracking, and payment integration. Created responsive UI with Material Design principles.
-                </p>
-                <div class="project-links">
-                    <a href="#" class="project-link">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                        </svg>
-                        GitHub
-                    </a>
-                </div>
+        <section class="sec" aria-labelledby="h-edu">
+            <h2 id="h-edu">EDUCATION</h2>
+            <div class="row edu">
+                <h3 class="role" style="margin:0"><strong>Master of Computer Applications (MCA)</strong> <span
+                        class="sep">|</span> SCMS School of Engineering and Technology</h3>
+                <span class="end">2025 – Present</span>
             </div>
-
-            <div class="project-item">
-                <div class="project-header">
-                    <div>
-                        <h3 class="project-title">Portfolio Website</h3>
-                        <p class="project-meta">Personal Project</p>
-                    </div>
-                </div>
-                <p class="project-tech">Flutter, Dart, Firebase</p>
-                <p class="project-description">
-                    Built and deployed a personal portfolio site using Flutter Web. Implemented responsive design and animations.
-                </p>
-                <div class="project-links">
-                    <a href="https://adithyan-f5f6e.web.app" class="project-link" target="_blank" rel="noopener noreferrer">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                            <polyline points="15 3 21 3 21 9"/>
-                            <line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
-                        Live Site
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-item">
-                <div class="project-header">
-                    <div>
-                        <h3 class="project-title">TukTukGO - Auto Booking Platform</h3>
-                        <p class="project-meta">Academic Project</p>
-                    </div>
-                </div>
-                <p class="project-tech">Python Django, HTML, CSS, JavaScript, MySQL</p>
-                <p class="project-description">
-                    Created backend using Django and frontend with responsive design. Implemented database schema with MySQL.
-                </p>
-                <div class="project-links">
-                    <a href="#" class="project-link">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                        </svg>
-                        GitHub
-                    </a>
-                </div>
+            <div class="row edu">
+                <h3 class="role" style="margin:0"><strong>Bachelor of Computer Applications (BCA)</strong> <span
+                        class="sep">|</span> KVVS College of Science and Technology</h3>
+                <span class="end">2022 – 2025</span>
             </div>
         </section>
 
-        <!-- Education -->
-        <section class="resume-section">
-            <h2 class="section-title">Education</h2>
-
-                <div class="education-item">
-                <div class="item-header">
-                    <div>
-                        <h3 class="item-title">Master of Computer Applications (MCA)</h3>
-                        <p class="item-school">SCMS Group Of Institutions</p>
-                    </div>
-                    <span class="item-date">2025 — Present</span>
-                </div>
-            </div>
-            
-            <div class="education-item">
-                <div class="item-header">
-                    <div>
-                        <h3 class="item-title">Bachelor of Computer Applications (BCA)</h3>
-                        <p class="item-school">KVVS College of Science and Technology</p>
-                    </div>
-                    <span class="item-date">2022 — 2025</span>
-                </div>
-            </div>
+        <section class="sec" aria-labelledby="h-cert">
+            <h2 id="h-cert">CERTIFICATIONS</h2>
+            <ul class="certs">
+                <li>Build Real World AI Applications with Gemini and Imagen – Google Cloud <a class="cert-link no-print"
+                        href="https://www.credly.com/badges/38a00b04-5863-4682-a41a-236e7aa83005/public_url"
+                        target="_blank" rel="noopener">View certificate</a></li>
+                <li>Develop GenAI Apps with Gemini and Streamlit – Google Cloud <a class="cert-link no-print"
+                        href="https://www.credly.com/badges/f3eede2a-585d-4e5d-8ba4-9715fd760e84/public_url"
+                        target="_blank" rel="noopener">View certificate</a></li>
+                <li>Prompt Design in Vertex AI – Google Cloud <a class="cert-link no-print"
+                        href="https://www.credly.com/badges/007c480b-2349-49e3-8fe1-17bf72c6a898/public_url"
+                        target="_blank" rel="noopener">View certificate</a></li>
+                <li>Postman API Fundamental Student Expert – Postman</li>
+            </ul>
         </section>
 
-        <!-- Certifications -->
-        <section class="resume-section">
-            <h2 class="section-title">Certifications & Credentials</h2>
-            
-            <div class="cert-list-modern">
-                
-                <!-- Certification 1 -->
-                <div class="cert-card-modern">
-                    <div class="cert-header-modern">
-                        <div class="cert-icon-modern">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <div class="cert-meta-modern">
-                            <h3 class="cert-name-modern">Build Real World AI Applications with Gemini and Imagen</h3>
-                            <div class="cert-issuer-modern">
-                                <span class="cert-org">Google Cloud</span>
-                                <span class="cert-separator">•</span>
-                                <span class="cert-year">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cert-actions-modern">
-                        <a href="https://www.credly.com/badges/38a00b04-5863-4682-a41a-236e7aa83005/public_url" class="cert-link" target="_blank" rel="noopener">View Certificate →</a>
-                    </div>
-                </div>
-
-                <!-- Certification 2 -->
-                <div class="cert-card-modern">
-                    <div class="cert-header-modern">
-                        <div class="cert-icon-modern">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <div class="cert-meta-modern">
-                            <h3 class="cert-name-modern">Develop GenAI Apps with Gemini and Streamlit</h3>
-                            <div class="cert-issuer-modern">
-                                <span class="cert-org">Google Cloud</span>
-                                <span class="cert-separator">•</span>
-                                <span class="cert-year">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cert-actions-modern">
-                        <a href="https://www.credly.com/badges/f3eede2a-585d-4e5d-8ba4-9715fd760e84/public_url" class="cert-link" target="_blank" rel="noopener">View Certificate →</a>
-                    </div>
-                </div>
-
-                <!-- Certification 3 -->
-                <div class="cert-card-modern">
-                    <div class="cert-header-modern">
-                        <div class="cert-icon-modern">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <div class="cert-meta-modern">
-                            <h3 class="cert-name-modern">Prompt Design in Vertex AI</h3>
-                            <div class="cert-issuer-modern">
-                                <span class="cert-org">Google Cloud</span>
-                                <span class="cert-separator">•</span>
-                                <span class="cert-year">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cert-actions-modern">
-                        <a href="https://www.credly.com/badges/007c480b-2349-49e3-8fe1-17bf72c6a898/public_url" class="cert-link" target="_blank" rel="noopener">View Certificate →</a>
-                    </div>
-                </div>
-
-                 <!-- Certification 4 -->
-                <div class="cert-card-modern">
-                    <div class="cert-header-modern">
-                        <div class="cert-icon-modern">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <div class="cert-meta-modern">
-                            <h3 class="cert-name-modern">Explore Generative AI with the Vertex AI Gemini API Skill Badge</h3>
-                            <div class="cert-issuer-modern">
-                                <span class="cert-org">Google Cloud</span>
-                                <span class="cert-separator">•</span>
-                                <span class="cert-year">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cert-actions-modern">
-                        <a href="https://www.credly.com/badges/1f18f0f2-279d-499a-8078-14aa32c48bc7/public_url" class="cert-link" target="_blank" rel="noopener">View Certificate →</a>
-                    </div>
-                </div>
-
-                <!-- Certification 5 -->
-                <div class="cert-card-modern">
-                    <div class="cert-header-modern">
-                        <div class="cert-icon-modern">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <div class="cert-meta-modern">
-                            <h3 class="cert-name-modern">Inspect Rich Documents with Gemini Multimodality and Multimodal RAG</h3>
-                            <div class="cert-issuer-modern">
-                                <span class="cert-org">Google Cloud</span>
-                                <span class="cert-separator">•</span>
-                                <span class="cert-year">2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cert-actions-modern">
-                        <a href="https://www.credly.com/badges/b540e134-2f38-4649-a384-643546c350fb/public_url" class="cert-link" target="_blank" rel="noopener">View Certificate →</a>
-                    </div>
-                </div>
-                
-            </div>
-        </section>
-
-    </div>
-
-    <!-- JavaScript -->
-    <script>
-        // Simple print functionality
-        console.log('Resume page loaded - Adithyan PR');
-        
-        // Track print events
-        window.onbeforeprint = function() {
-            console.log('Printing resume...');
-        };
-        
-        window.onafterprint = function() {
-            console.log('Print completed');
-        };
-        
-        // Smooth scroll to top on load
-        window.addEventListener('load', function() {
-            window.scrollTo(0, 0);
-        });
-    </script>
+    </main>
 
 </body>
+
 </html>
