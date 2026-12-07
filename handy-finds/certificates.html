@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Browse and filter free courses, exams and vouchers that come with a certificate."
+    />
+
+    <title>Free Certifications Explorer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #000;
+        --cream: #f5f2e9;
+        --text: #f2eee3;
+        --brand: #eee9dc;
+        --gold: #d7b98b;
+        --gold-soft: #d7c3a3;
+        --muted: #93938a;
+        --dim: #77776f;
+        --soft: #85857d;
+
+        --glass: rgba(30, 30, 27, 0.78);
+        --glass-strong: rgba(36, 36, 32, 0.94);
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.15);
+        --tint: rgba(242, 232, 211, 0.07);
+        --tint-line: rgba(242, 232, 211, 0.09);
+
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: #fff;
+        font-family: "Instrument Sans", sans-serif;
+        overflow-x: hidden;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      main,
+      footer,
+      .site-header {
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-header {
+        position: absolute;
+        top: 28px;
+        left: 0;
+        width: 100%;
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 100;
+      }
+
+      .brand-mark {
+        font-family: "Caveat", cursive;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: -3px;
+        line-height: 1;
+        color: var(--brand);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .brand-mark span {
+        color: var(--gold);
+      }
+
+      .brand-mark:hover {
+        color: var(--gold-soft);
+      }
+
+      .developer-credit {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        white-space: nowrap;
+      }
+
+      .credit-label {
+        color: var(--dim);
+        font-size: 9px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .developer-credit a {
+        color: var(--brand);
+        text-decoration: none;
+        font-family: "Caveat", cursive;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.5px;
+        transition: color 0.3s ease;
+      }
+
+      .developer-credit a span {
+        color: var(--gold);
+      }
+
+      .developer-credit a:hover {
+        color: var(--gold-soft);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 150px 20px 52px;
+      }
+
+      .hero h1 {
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(54px, 8.5vw, 112px);
+        letter-spacing: -0.055em;
+        line-height: 0.95;
+        color: var(--cream);
+      }
+
+      .hero p {
+        margin: 22px auto 0;
+        max-width: 560px;
+        color: var(--soft);
+        font-size: 15px;
+        line-height: 1.6;
+        letter-spacing: 0.02em;
+      }
+
+      .filter-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        padding: 14px 5% 12px;
+        background: linear-gradient(
+          180deg,
+          #000 0%,
+          #000 78%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+
+      .filter-pill {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 100px;
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        box-shadow:
+          0 10px 35px rgba(0, 0, 0, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.045);
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      .filter-pill:hover,
+      .filter-pill:focus-within {
+        background: var(--glass-strong);
+        border-color: var(--line-strong);
+      }
+
+      .field {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 44px;
+        background: var(--tint);
+        border: 1px solid var(--tint-line);
+        border-radius: 100px;
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .field:focus-within {
+        border-color: rgba(242, 232, 211, 0.3);
+        background: rgba(242, 232, 211, 0.1);
+      }
+
+      .field.search {
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+
+      .field.category {
+        flex: 0 1 230px;
+      }
+
+      .field svg.lead {
+        position: absolute;
+        left: 15px;
+        width: 17px;
+        height: 17px;
+        color: var(--gold-soft);
+        pointer-events: none;
+      }
+
+      .field input[type="search"],
+      .field select {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        color: var(--text);
+      }
+
+      .field input[type="search"] {
+        padding: 0 44px 0 40px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .field input[type="search"]::placeholder {
+        color: var(--dim);
+      }
+
+      .field input[type="search"]::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+      }
+
+      .field kbd {
+        position: absolute;
+        right: 14px;
+        min-width: 22px;
+        padding: 2px 6px;
+        text-align: center;
+        font-family: inherit;
+        font-size: 10.5px;
+        color: var(--dim);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        pointer-events: none;
+      }
+
+      .field select {
+        padding: 0 38px 0 18px;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        text-overflow: ellipsis;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d7c3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+      }
+
+      .field select option {
+        background: #1a1a17;
+        color: var(--text);
+      }
+
+      .field input:disabled,
+      .field select:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .toggle {
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+
+      .toggle-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 100px;
+        border: 1px solid var(--tint-line);
+        background: var(--tint);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        white-space: nowrap;
+        transition:
+          color 0.3s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .toggle-box .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 1.5px solid var(--dim);
+        transition: all 0.3s ease;
+      }
+
+      .toggle:hover .toggle-box {
+        color: var(--text);
+      }
+
+      .toggle input:checked + .toggle-box {
+        color: var(--text);
+        background: rgba(242, 232, 211, 0.14);
+        border-color: rgba(242, 232, 211, 0.28);
+      }
+
+      .toggle input:checked + .toggle-box .dot {
+        background: var(--gold);
+        border-color: var(--gold);
+        box-shadow: 0 0 8px rgba(215, 185, 139, 0.55);
+      }
+
+      .toggle input:focus-visible + .toggle-box {
+        outline: 2px solid rgba(242, 232, 211, 0.55);
+        outline-offset: 2px;
+      }
+
+      .toggle input:disabled + .toggle-box {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .counter {
+        max-width: 1040px;
+        margin: 12px auto 0;
+        text-align: center;
+        color: var(--dim);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .counter strong {
+        color: var(--gold-soft);
+        font-weight: 500;
+      }
+
+      .results {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 18px 5% 40px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 22px 22px 18px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        opacity: 0;
+        animation: rise 0.5s var(--ease) forwards;
+        animation-delay: calc(var(--i, 0) * 24ms);
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        .card:hover {
+          border-color: var(--line-strong);
+          background: rgba(255, 255, 255, 0.04);
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 28px;
+        font-size: 11px;
+        color: var(--dim);
+        white-space: nowrap;
+      }
+
+      .cat {
+        flex-shrink: 0;
+        max-width: 60%;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .host {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: 0.02em;
+      }
+
+      .host::before {
+        content: "\00b7";
+        margin-right: 8px;
+      }
+
+      .card h3 {
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 27px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .card h3 a {
+        color: var(--cream);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        transition: color 0.3s ease;
+      }
+
+      .card h3 a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+
+      .card:hover h3 a {
+        color: var(--gold-soft);
+      }
+
+      .card h3 a:focus-visible {
+        outline: none;
+      }
+
+      .card:has(h3 a:focus-visible) {
+        border-color: rgba(242, 232, 211, 0.45);
+      }
+
+      .arrow {
+        position: absolute;
+        top: 22px;
+        right: 20px;
+        width: 16px;
+        height: 16px;
+        color: var(--gold);
+        opacity: 0;
+        transform: translate(-4px, 4px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s var(--ease);
+        pointer-events: none;
+      }
+
+      .card:hover .arrow,
+      .card:has(h3 a:focus-visible) .arrow {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+
+      .desc {
+        flex: 1;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .details dt {
+        margin-bottom: 4px;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      .details dd {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: #d6d2c6;
+      }
+
+      .details dd::before {
+        content: "";
+        flex-shrink: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #5c5c55;
+      }
+
+      .details dd.good::before {
+        background: #9ccf6a;
+      }
+
+      .details dd.warn::before {
+        background: #e0b45c;
+      }
+
+      .details dd.bad::before {
+        background: #e08a7a;
+      }
+
+      .desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 6;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .details dd span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .status {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 70px 20px;
+        text-align: center;
+      }
+
+      .status[hidden] {
+        display: none;
+      }
+
+      .status h2 {
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(32px, 5vw, 52px);
+        letter-spacing: -0.04em;
+        color: #e9e5d9;
+      }
+
+      .status p {
+        max-width: 440px;
+        color: var(--dim);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .spinner {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid rgba(215, 185, 139, 0.18);
+        border-top-color: var(--gold);
+        animation: spin 0.9s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .ghost-btn {
+        padding: 12px 22px;
+        border-radius: 100px;
+        border: 1px solid var(--line-strong);
+        background: var(--tint);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.015em;
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          border-color 0.3s ease,
+          transform 0.3s var(--ease);
+      }
+
+      .ghost-btn:hover {
+        background: rgba(242, 232, 211, 0.14);
+        border-color: rgba(242, 232, 211, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .ghost-btn:focus-visible {
+        outline: 2px solid rgba(242, 232, 211, 0.55);
+        outline-offset: 3px;
+      }
+
+      .more-wrap {
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+      }
+
+      .more-wrap[hidden] {
+        display: none;
+      }
+
+      .sky-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: 999px;
+        overflow: hidden;
+        isolation: isolate;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+
+        background:
+          radial-gradient(
+            ellipse 34px 18px at 14% 42%,
+            #fff 55%,
+            rgba(255, 255, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 26px 16px at 22% 34%,
+            #fff 55%,
+            rgba(255, 255, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 40px 15px at 20% 50%,
+            rgba(255, 255, 255, 0.95) 50%,
+            rgba(255, 255, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 36px 18px at 82% 66%,
+            #fafdff 55%,
+            rgba(250, 253, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 26px 15px at 90% 58%,
+            #fafdff 55%,
+            rgba(250, 253, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 42px 14px at 86% 74%,
+            rgba(250, 253, 255, 0.9) 50%,
+            rgba(250, 253, 255, 0) 100%
+          ),
+          radial-gradient(
+            ellipse 70px 10px at 52% 28%,
+            rgba(255, 255, 255, 0.55) 0%,
+            rgba(255, 255, 255, 0) 100%
+          ),
+          radial-gradient(
+            circle at 70% 15%,
+            rgba(255, 244, 214, 0.75) 0%,
+            rgba(255, 244, 214, 0) 45%
+          ),
+          linear-gradient(180deg, #7cc4ee 0%, #a9dcf5 45%, #dff3ff 100%);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        background-position:
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0 0,
+          0 0;
+
+        color: #173c55;
+        box-shadow: 0 5px 20px rgba(120, 190, 225, 0.2);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          background-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+          border-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .sky-btn > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .sky-btn small {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 0.7;
+      }
+
+      .sky-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 45%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          105deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-20deg);
+        transition: left 0.9s ease;
+      }
+
+      .sky-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 70% 15%,
+          rgba(255, 238, 190, 0.8) 0%,
+          rgba(255, 238, 190, 0) 55%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .sky-btn:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 9px 28px rgba(120, 190, 225, 0.35),
+          0 0 0 4px rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.95);
+        color: #0f3049;
+        background-position:
+          10px -2px,
+          10px -2px,
+          14px 0,
+          -10px 2px,
+          -10px 2px,
+          -14px 0,
+          18px 0,
+          -6px 4px,
+          0 0;
+      }
+
+      .sky-btn:hover::before {
+        left: 120%;
+      }
+
+      .sky-btn:hover::after {
+        opacity: 1;
+      }
+
+      .sky-btn:active {
+        transform: translateY(-1px) scale(0.98);
+        box-shadow: 0 4px 14px rgba(120, 190, 225, 0.3);
+      }
+
+      .sky-btn:focus-visible {
+        outline: 2px solid #f2eee3;
+        outline-offset: 3px;
+      }
+
+      .sky-btn svg {
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sky-btn:hover svg {
+        transform: translateY(3px);
+      }
+
+      footer {
+        padding: 40px 5% 56px;
+        text-align: center;
+        color: var(--dim);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        line-height: 1.8;
+      }
+
+      footer a {
+        color: var(--gold-soft);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      footer a:hover {
+        color: var(--text);
+      }
+
+      .credits {
+        max-width: 560px;
+        margin: 0 auto;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+
+      .credits-label {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+      }
+
+      .credits p + p {
+        margin-top: 8px;
+      }
+
+      .credits .fine {
+        margin-top: 14px;
+        color: #5c5c55;
+      }
+
+      @media (max-width: 900px) {
+        .filter-pill {
+          flex-wrap: wrap;
+          border-radius: 28px;
+        }
+
+        .field.search {
+          flex: 1 1 100%;
+        }
+
+        .field.category {
+          flex: 1 1 180px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .site-header {
+          top: 20px;
+          padding: 0 20px;
+        }
+
+        .brand-mark {
+          font-size: 39px;
+        }
+
+        .developer-credit a {
+          font-size: 23px;
+        }
+
+        .credit-label {
+          font-size: 8px;
+        }
+
+        .hero {
+          padding: 120px 20px 40px;
+        }
+
+        .hero p {
+          font-size: 13px;
+        }
+
+        .filter-wrap {
+          padding: 10px 14px 10px;
+        }
+
+        .field kbd {
+          display: none;
+        }
+
+        .field input[type="search"] {
+          padding-right: 16px;
+        }
+
+        .results {
+          padding: 14px 14px 30px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 900px) {
+        .grid {
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+      }
+
+      @media (max-width: 360px) {
+        .site-header {
+          padding: 0 12px;
+        }
+
+        .developer-credit a {
+          font-size: 20px;
+        }
+
+        .brand-mark {
+          font-size: 35px;
+        }
+
+        .toggle-box {
+          padding: 0 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .card {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a
+        href="#top"
+        class="brand-mark"
+        aria-label="Free Certifications Explorer home"
+      >
+        HF<span>.</span>
+      </a>
+
+      <div class="developer-credit">
+        <span class="credit-label">Crafted by</span>
+        <a
+          href="https://adithyanpr.site"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Adithya PR<span>.</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <h1>Free Certifications Explorer</h1>
+        <p>
+          Free courses, exams and vouchers that come with a certificate,
+          searchable and filterable in one place.
+        </p>
+      </section>
+
+      <div class="filter-wrap">
+        <div class="filter-pill" role="search">
+          <label class="field search">
+            <span class="sr-only">Search APIs</span>
+            <svg
+              class="lead"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search courses, providers or categories"
+              autocomplete="off"
+              spellcheck="false"
+              disabled
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+
+          <label class="field category">
+            <span class="sr-only">Category</span>
+            <select id="category" disabled>
+              <option value="">All categories</option>
+            </select>
+          </label>
+
+          <label class="toggle">
+            <input
+              type="checkbox"
+              id="hideExpired"
+              class="sr-only"
+              checked
+              disabled
+            />
+            <span class="toggle-box"><i class="dot"></i>Hide expired</span>
+          </label>
+
+          <label class="toggle">
+            <input
+              type="checkbox"
+              id="unlimitedOnly"
+              class="sr-only"
+              disabled
+            />
+            <span class="toggle-box"><i class="dot"></i>No time limit</span>
+          </label>
+        </div>
+
+        <p class="counter" id="counter" aria-live="polite">
+          Fetching certifications…
+        </p>
+      </div>
+
+      <section class="results" aria-label="Certification results">
+        <div class="status" id="status" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Fetching the latest list from GitHub…</p>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="more-wrap" id="moreWrap" hidden>
+          <button type="button" class="sky-btn" id="loadMore">
+            <span id="loadMoreLabel">Load more</span>
+            <small id="loadMoreRemaining"></small>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="credits">
+        <span class="credits-label">Credits</span>
+        <p>
+          Course data comes from
+          <a
+            href="https://github.com/caioross/Cursos-Certificados-Free"
+            target="_blank"
+            rel="noopener noreferrer"
+            >caioross/Cursos-Certificados-Free</a
+          >
+          on GitHub, a curated list whose README credits the Cloud Study
+          Network. Each course belongs to its provider, and every card links to
+          their page.
+        </p>
+        <p>
+          Designed and built by
+          <a
+            href="https://adithyanpr.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Adithya PR</a
+          >.
+        </p>
+        <p class="fine">
+          Offers, vouchers and expiry dates change often, so confirm on the
+          provider's site before you enrol.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const BATCH_SIZE = 48;
+        const REPO = "caioross/Cursos-Certificados-Free";
+        const BRANCHES = ["main", "master"];
+        const RAW_URL = (branch) =>
+          `https://raw.githubusercontent.com/${REPO}/${branch}/README.md`;
+        const SKIPPED_SECTIONS = /^(index|contents|table of contents)$/i;
+
+        const $ = (id) => document.getElementById(id);
+        const els = {
+          search: $("search"),
+          category: $("category"),
+          hideExpired: $("hideExpired"),
+          unlimitedOnly: $("unlimitedOnly"),
+          counter: $("counter"),
+          status: $("status"),
+          grid: $("grid"),
+          moreWrap: $("moreWrap"),
+          loadMore: $("loadMore"),
+          loadMoreLabel: $("loadMoreLabel"),
+          loadMoreRemaining: $("loadMoreRemaining"),
+        };
+
+        const fmt = (n) => n.toLocaleString("en-US");
+        const state = { all: [], filtered: [], shown: 0 };
+
+        async function fetchReadme() {
+          let lastError = new Error("Unable to reach GitHub.");
+
+          for (const branch of BRANCHES) {
+            try {
+              const response = await fetch(RAW_URL(branch));
+              if (response.ok) return await response.text();
+              lastError = new Error(
+                `GitHub responded with ${response.status} for the "${branch}" branch.`,
+              );
+            } catch (err) {
+              lastError = err;
+            }
+          }
+
+          throw lastError;
+        }
+
+        const MONTHS = {
+          jan: 0,
+          feb: 1,
+          mar: 2,
+          apr: 3,
+          may: 4,
+          jun: 5,
+          jul: 6,
+          aug: 7,
+          sep: 8,
+          oct: 9,
+          nov: 10,
+          dec: 11,
+        };
+
+        function cleanText(text) {
+          return text
+            .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+            .replace(/<[^>]+>/g, "")
+            .replace(/[`*_]{1,3}/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function isHttpUrl(value) {
+          try {
+            const url = new URL(value);
+            return url.protocol === "http:" || url.protocol === "https:";
+          } catch {
+            return false;
+          }
+        }
+
+        function splitRow(line) {
+          return line
+            .replace(/\\\|/g, "\u0000")
+            .replace(/^\||\|$/g, "")
+            .split("|")
+            .map((cell) => cell.replace(/\u0000/g, "|").trim());
+        }
+
+        function readHeader(cells) {
+          const patterns = {
+            tech: /^(technology|tecnologia|topic|tema|course|curso)$/i,
+            provider:
+              /^(provider|provedor|platform|plataforma|company|empresa)$/i,
+            description: /^(description|descri)/i,
+            link: /^(link|url|site)/i,
+            expiration:
+              /^(expiration|expires|expiry|validity|validade|expira)/i,
+          };
+          const map = {};
+          let hits = 0;
+
+          cells.forEach((cell, index) => {
+            const label = cleanText(cell);
+            for (const [key, pattern] of Object.entries(patterns)) {
+              if (map[key] === undefined && pattern.test(label)) {
+                map[key] = index;
+                hits++;
+                break;
+              }
+            }
+          });
+
+          return hits >= 3 && map.link !== undefined ? map : null;
+        }
+
+        function defaultColumns(count) {
+          return count >= 5
+            ? { tech: 0, provider: 1, description: 2, link: 3, expiration: 4 }
+            : { provider: 0, description: 1, link: 2, expiration: 3 };
+        }
+
+        function parseExpiration(rawText) {
+          const raw = cleanText(rawText || "");
+          const lower = raw.toLowerCase();
+
+          if (!raw || /^(unknown|desconhecid|\?|-)/.test(lower))
+            return { kind: "unknown", label: "Unknown" };
+          if (/unlimited|ilimitad|no expir|lifetime|permanent/.test(lower))
+            return { kind: "unlimited", label: "Unlimited" };
+          if (/limited time|tempo limitado/.test(lower))
+            return { kind: "limited", label: "Limited time" };
+
+          let date = null;
+          let yearOnly = false;
+          let m;
+
+          if (
+            (m = raw.match(
+              /(\d{1,2})[-\/ .]([A-Za-z]{3,9})[-\/ .,]*(\d{4})/,
+            )) &&
+            MONTHS[m[2].slice(0, 3).toLowerCase()] !== undefined
+          ) {
+            date = new Date(
+              +m[3],
+              MONTHS[m[2].slice(0, 3).toLowerCase()],
+              +m[1],
+              23,
+              59,
+              59,
+            );
+          } else if ((m = raw.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))) {
+            date = new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59);
+          } else if ((m = raw.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/))) {
+            date = new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59);
+          } else if ((m = raw.match(/\b(20\d{2})\b/))) {
+            date = new Date(+m[1], 11, 31, 23, 59, 59);
+            yearOnly = true;
+          }
+
+          if (date && !isNaN(date)) {
+            const shown = yearOnly
+              ? String(date.getFullYear())
+              : date.toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                });
+            return date < new Date()
+              ? { kind: "expired", label: `Expired ${shown}` }
+              : { kind: "dated", label: `Until ${shown}` };
+          }
+
+          // e.g. "90 days of access"
+          return { kind: "limited", label: raw };
+        }
+
+        function parseReadme(markdown) {
+          const items = [];
+          let category = null;
+          let cols = null;
+
+          for (const rawLine of markdown.split(/\r?\n/)) {
+            const line = rawLine.trim();
+
+            // Category headings
+            const heading = line.match(/^#{2,3}\s+(.*)$/);
+            if (heading) {
+              const name = cleanText(heading[1]);
+              category = !name || SKIPPED_SECTIONS.test(name) ? null : name;
+              cols = null;
+              continue;
+            }
+
+            if (!category || !line.startsWith("|")) continue;
+            if (/^\|[\s:\-|]+$/.test(line) && line.includes("-")) continue;
+
+            const cells = splitRow(line);
+            if (cells.length < 3) continue;
+
+            const header = readHeader(cells);
+            if (header) {
+              cols = header;
+              continue;
+            }
+            if (!cols) cols = defaultColumns(cells.length);
+
+            const linkPattern = /\[[^\]]*\]\(\s*<?([^)\s>]+)/;
+            let link = (cells[cols.link] || "").match(linkPattern);
+            if (!link) {
+              for (const cell of cells) {
+                link = cell.match(linkPattern);
+                if (link) break;
+              }
+            }
+            if (!link || !isHttpUrl(link[1])) continue;
+
+            const url = link[1];
+            const provider = cleanText(cells[cols.provider] || "");
+            const tech =
+              cols.tech !== undefined ? cleanText(cells[cols.tech] || "") : "";
+            const title = tech || provider;
+            if (!title) continue;
+
+            const description = cleanText(cells[cols.description] || "");
+            const host = new URL(url).hostname.replace(/^www\./, "");
+            const expiration = parseExpiration(cells[cols.expiration]);
+
+            items.push({
+              title,
+              provider: tech ? provider : "",
+              description,
+              category,
+              url,
+              host,
+              expiration,
+              haystack:
+                `${tech} ${provider} ${description} ${category} ${host}`.toLowerCase(),
+            });
+          }
+
+          return items;
+        }
+
+        const ARROW_SVG =
+          '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+
+        function detail(label, value, tone, hint) {
+          const wrap = document.createElement("div");
+          wrap.title = hint;
+
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+
+          const dd = document.createElement("dd");
+          dd.className = tone;
+          const text = document.createElement("span");
+          text.textContent = value;
+          dd.appendChild(text);
+
+          wrap.append(dt, dd);
+          return wrap;
+        }
+
+        const ACCESS = {
+          unlimited: ["good", "No deadline. The offer has no listed end date."],
+          dated: ["warn", "The offer runs until this date."],
+          limited: ["warn", "Time-limited access or promotion."],
+          unknown: [
+            "neutral",
+            "The list doesn't say how long this is available.",
+          ],
+          expired: [
+            "bad",
+            "This offer has passed its listed end date. It may still work, so check the provider.",
+          ],
+        };
+
+        function buildCard(item, index) {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.style.setProperty("--i", index);
+
+          const top = document.createElement("div");
+          top.className = "top";
+
+          const cat = document.createElement("span");
+          cat.className = "cat";
+          cat.textContent = item.category;
+          cat.title = item.category;
+          top.appendChild(cat);
+
+          if (item.provider) {
+            const provider = document.createElement("span");
+            provider.className = "host";
+            provider.textContent = item.provider;
+            top.appendChild(provider);
+          }
+
+          const title = document.createElement("h3");
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = item.title;
+          title.appendChild(link);
+
+          const desc = document.createElement("p");
+          desc.className = "desc";
+          desc.textContent = item.description || "No description provided.";
+          desc.title = item.description;
+
+          const [tone, hint] = ACCESS[item.expiration.kind] || ACCESS.unknown;
+          const details = document.createElement("dl");
+          details.className = "details";
+          details.style.setProperty("--cols", item.provider ? 3 : 2);
+
+          if (item.provider)
+            details.appendChild(
+              detail(
+                "Provider",
+                item.provider,
+                "neutral",
+                `Offered by ${item.provider}.`,
+              ),
+            );
+          details.appendChild(
+            detail("Access", item.expiration.label, tone, hint),
+          );
+          details.appendChild(
+            detail("Site", item.host, "neutral", `Opens ${item.host}.`),
+          );
+
+          card.append(top, title, desc, details);
+          card.insertAdjacentHTML("beforeend", ARROW_SVG);
+          return card;
+        }
+
+        function renderNextBatch() {
+          const batch = state.filtered.slice(
+            state.shown,
+            state.shown + BATCH_SIZE,
+          );
+          const fragment = document.createDocumentFragment();
+
+          batch.forEach((item, i) =>
+            fragment.appendChild(buildCard(item, Math.min(i, 24))),
+          );
+          els.grid.appendChild(fragment);
+
+          state.shown += batch.length;
+          updateCounter();
+          updateLoadMore();
+        }
+
+        function filtersActive() {
+          return Boolean(
+            els.search.value.trim() ||
+            els.category.value ||
+            !els.hideExpired.checked ||
+            els.unlimitedOnly.checked,
+          );
+        }
+
+        function applyFilters() {
+          const terms = els.search.value
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .filter(Boolean);
+          const category = els.category.value;
+          const hideExpired = els.hideExpired.checked;
+          const unlimitedOnly = els.unlimitedOnly.checked;
+
+          state.filtered = state.all.filter((item) => {
+            if (category && item.category !== category) return false;
+            if (hideExpired && item.expiration.kind === "expired") return false;
+            if (unlimitedOnly && item.expiration.kind !== "unlimited")
+              return false;
+            return terms.every((term) => item.haystack.includes(term));
+          });
+
+          state.shown = 0;
+          els.grid.replaceChildren();
+
+          if (state.filtered.length === 0) {
+            showEmpty();
+          } else {
+            els.status.hidden = true;
+            renderNextBatch();
+            return;
+          }
+
+          updateCounter();
+          updateLoadMore();
+        }
+
+        function resetFilters() {
+          els.search.value = "";
+          els.category.value = "";
+          els.hideExpired.checked = true;
+          els.unlimitedOnly.checked = false;
+          applyFilters();
+          els.search.focus();
+        }
+
+        function updateCounter() {
+          const total = state.all.length;
+          const matching = state.filtered.length;
+          let html = `Showing <strong>${fmt(state.shown)}</strong> of <strong>${fmt(matching)}</strong> certifications`;
+          if (matching !== total) html += ` &middot; ${fmt(total)} total`;
+          els.counter.innerHTML = html;
+        }
+
+        function updateLoadMore() {
+          const remaining = state.filtered.length - state.shown;
+          els.moreWrap.hidden = remaining <= 0;
+          if (remaining > 0) {
+            els.loadMoreLabel.textContent = `Load ${Math.min(BATCH_SIZE, remaining)} more`;
+            els.loadMoreRemaining.textContent = `${fmt(remaining)} left`;
+          }
+        }
+
+        function setControlsDisabled(disabled) {
+          [
+            els.search,
+            els.category,
+            els.hideExpired,
+            els.unlimitedOnly,
+          ].forEach((el) => (el.disabled = disabled));
+        }
+
+        function showLoading() {
+          els.status.hidden = false;
+          els.status.replaceChildren();
+
+          const spinner = document.createElement("div");
+          spinner.className = "spinner";
+          spinner.setAttribute("aria-hidden", "true");
+
+          const text = document.createElement("p");
+          text.textContent = "Fetching the latest list from GitHub…";
+
+          els.status.append(spinner, text);
+          els.moreWrap.hidden = true;
+          els.grid.replaceChildren();
+          els.counter.textContent = "Fetching certifications…";
+          setControlsDisabled(true);
+        }
+
+        function showError(error) {
+          els.status.hidden = false;
+          els.status.replaceChildren();
+
+          const heading = document.createElement("h2");
+          heading.textContent = "Couldn't load the list.";
+
+          const text = document.createElement("p");
+          text.textContent =
+            "We couldn't reach GitHub just now. Check your connection and try again. " +
+            `(${error && error.message ? error.message : "Unknown error"})`;
+
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "ghost-btn";
+          retry.textContent = "Try again";
+          retry.addEventListener("click", load);
+
+          els.status.append(heading, text, retry);
+          els.moreWrap.hidden = true;
+          els.counter.textContent = "Something went wrong.";
+        }
+
+        function showEmpty() {
+          els.status.hidden = false;
+          els.status.replaceChildren();
+
+          const heading = document.createElement("h2");
+          heading.textContent = "Nothing found.";
+
+          const text = document.createElement("p");
+          text.textContent =
+            "No certifications match those filters. Try a different search or loosen the filters.";
+
+          els.status.append(heading, text);
+
+          if (filtersActive()) {
+            const clear = document.createElement("button");
+            clear.type = "button";
+            clear.className = "ghost-btn";
+            clear.textContent = "Reset filters";
+            clear.addEventListener("click", resetFilters);
+            els.status.appendChild(clear);
+          }
+        }
+
+        function populateCategories() {
+          const counts = new Map();
+          state.all.forEach((item) =>
+            counts.set(item.category, (counts.get(item.category) || 0) + 1),
+          );
+
+          els.category.replaceChildren();
+
+          const allOption = document.createElement("option");
+          allOption.value = "";
+          allOption.textContent = `All categories (${fmt(state.all.length)})`;
+          els.category.appendChild(allOption);
+
+          counts.forEach((count, name) => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = `${name} (${fmt(count)})`;
+            els.category.appendChild(option);
+          });
+        }
+
+        async function load() {
+          showLoading();
+
+          try {
+            const markdown = await fetchReadme();
+            const items = parseReadme(markdown);
+
+            if (items.length === 0) {
+              throw new Error(
+                "The README was loaded but no entries could be parsed from it.",
+              );
+            }
+
+            state.all = items;
+            populateCategories();
+            setControlsDisabled(false);
+            applyFilters();
+          } catch (error) {
+            console.error(error);
+            showError(error);
+          }
+        }
+
+        let searchTimer;
+        els.search.addEventListener("input", () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(applyFilters, 120);
+        });
+
+        els.category.addEventListener("change", applyFilters);
+        els.hideExpired.addEventListener("change", applyFilters);
+        els.unlimitedOnly.addEventListener("change", applyFilters);
+        els.loadMore.addEventListener("click", renderNextBatch);
+
+        document.addEventListener("keydown", (event) => {
+          const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(
+            document.activeElement.tagName,
+          );
+
+          if (event.key === "/" && !typing && !els.search.disabled) {
+            event.preventDefault();
+            els.search.focus();
+          }
+        });
+
+        els.search.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && els.search.value) {
+            els.search.value = "";
+            applyFilters();
+          }
+        });
+
+        load();
+      })();
+    </script>
+  </body>
+</html>
